@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Belajar Javascript</title>
+    <style>
+        #kotak1 {
+            width: 250px;
+            padding: 10px;
+            border: 2px solid blue;
+            background-color: #f0f8ff;
+        }
+    </style>
+    <script>
+        function jumlahkan() {
+            let bil1El = document.getElementById("bil1");
+            let bil2El = document.getElementById("bil2");
+            let messageEl = document.getElementById("message");
+
+            let bil1 = Number(bil1El.value);
+            let bil2 = Number(bil2El.value);
+
+            if (isNaN(bil1) || isNaN(bil2)) {
+                messageEl.textContent = "Masukkan angka yang valid di kedua kotak input.";
+                document.getElementById("hasil").textContent = "—";
+                return;
+            }
+
+            let hasil = bil1 + bil2;
+
+            let tampilHasil = Number.isInteger(hasil) ? hasil : hasil.toFixed(2);
+            document.getElementById("hasil").textContent = tampilHasil;
+            messageEl.textContent = ""; 
+
+            console.log(`Hasil: ${bil1} + ${bil2} = ${tampilHasil}`);
+        }
+        
+        function makepink(){
+            let area_kotak1 = document.getElementById("kotak1");
+            area_kotak1.style.backgroundColor = "#ffd6e8"; 
+        }
+        
+        function run(){
+            alert("selamat datang di kalkulator sederhana");
+        }
+    </script>
+</head>
+<body onload="run()">
+    <h1>calculator sederhana</h1>
+    <div id="kotak1">
+        <label>bilangan 1 : </label>
+        <input type="number" id="bil1" value="0" onkeydown="if(event.key==='Enter'){jumlahkan()}" />
+        <br>+
+        <br>
+        <label>bilangan 2 : </label>
+        <input type="number" id="bil2" value="0" onkeydown="if(event.key==='Enter'){jumlahkan()}" />
+        <br>
+        <button onclick="jumlahkan(); makepink();">hitung</button> 
+        <hr />
+        <div><strong>Hasil:</strong> <span id="hasil">0</span></div>
+        <div id="message" style="color:darkred; margin-top:6px;"></div>
+    </div>
+</body>
+</html>

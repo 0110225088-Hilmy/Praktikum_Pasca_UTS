@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Lingkaran Sederhana</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #e9ecef;
+        }
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 350px;
+        }
+        h2 {
+            text-align: center;
+            color: #495057;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #343a40;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #cc00ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 17px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #00eaff;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+        }
+        .result-box p {
+            margin: 5px 0;
+            font-size: 1.1em;
+            color: #343a40;
+        }
+        .result-box span {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Hitung Lingkaran</h2>
+        
+        <div class="form-group">
+            <label for="jariJari">Jari-Jari (r):</label>
+            <input type="number" id="jariJari" placeholder="Masukkan angka" required>
+        </div>
+
+        <button onclick="hitungLingkaran()">Hitung</button>
+
+        <div class="result-box" id="hasilPerhitungan">
+            <p>Luas: <span id="luasOutput">--</span></p>
+            <p>Keliling: <span id="kelilingOutput">--</span></p>
+        </div>
+    </div>
+
+    <script>
+        function hitungLingkaran() {
+            const rInput = document.getElementById("jariJari").value;
+            const r = parseFloat(rInput);
+            const PI = Math.PI;
+
+            if (isNaN(r) || r <= 0) {
+                document.getElementById("luasOutput").textContent = "Error";
+                document.getElementById("kelilingOutput").textContent = "Input tidak valid";
+                return;
+            }
+
+            const luas = PI * r * r; 
+            const keliling = 2 * PI * r;
+
+            document.getElementById("luasOutput").textContent = luas.toFixed(2);
+            document.getElementById("kelilingOutput").textContent = keliling.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
