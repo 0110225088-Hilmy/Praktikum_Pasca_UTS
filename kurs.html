@@ -1,41 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurs</title>
 </head>
 <body>
-    <h2>Dolar to Rupiah</h2>
-    <h4>Nilai kurs Rupiah = Rp. 16000</h4>
-    <label for="dolar">Dolar</label>
-    <input type="number" id="dolar">
-    <br>
-    <br>
-    <span id="hasil"></span>
-    <button type="button" onclick="hitung_dolar()">Hitung</button>
+    <form style="background-color: rgb(235, 246, 140); width: 600px;">
+        <fieldset>
+            <legend>Kurs Rupiah - Mata Uang Asing</legend>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Masukkan Nilai</th>
+                        <th>Valas</th>
+                        <th>Nilai Rupiah</th>
+                    </tr>
+                </thead>
 
-    <hr>
-    <br>
-    
-    <h2>Rupiah to Dolar</h2>
-    <label for="rupiah">Dolar</label>
-    <input type="number" id="rupiah">
-    <br>
-    <br>
-    <span id="hasil2"></span>
-    <button type="button" onclick="hitung_rupiah()">Hitung</button>
+                <tbody>
+                    <tr>
+                        <td><input type="number" id="uang"></td>
+                        <td>
+                            <select id="valas">
+                                <option value="usd">USD - Dollar US</option>
+                                <option value="sgd">SGD - Dollar Singapore</option>
+                                <option value="myr">MYR - Ringgit Malaysia</option>
+                                <option value="jpy">JPY - Yen Jepang</option>
+                                <option value="eur">EUR - Euro</option>
+                                <option value="sar">SAR - Riyal Arab Saudi</option>
+                            </select>
+                        </td>
+                        <td><input type="text" id="hasil" readonly></td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+    </form>
 
     <script>
-        function hitung_dolar() {
-            let rp = 16000;
-            let d = document.getElementById("dolar").value;
-            let h = d*rp;
-            document.getElementById("hasil").innerHTML = "Hasil = Rp. " + h;
-        }
+       
+        const kurs = {
+            usd: 9915,   
+            sgd: 13472,  
+            myr: 874,    
+            jpy: 120,    
+            eur: 15888,  
+            sar: 3592    
+        };
 
-        function hitung_rupiah() {
-        let r = document.getElementById("rupiah").value;
-        let h = r / 16000;
-        document.getElementById("hasil2").innerHTML = "Dolar = $ " + h.toFixed(2);
-    }
+        document.getElementById("valas").addEventListener("change", hitung);
+        document.getElementById("uang").addEventListener("input", hitung);
+
+        function hitung() {
+            let nilai = parseFloat(document.getElementById("uang").value) || 0;
+            let jenis = document.getElementById("valas").value;
+
+            let hasil = nilai * kurs[jenis];
+            document.getElementById("hasil").value = hasil.toLocaleString("id-ID");
+        }
     </script>
 </body>
 </html>

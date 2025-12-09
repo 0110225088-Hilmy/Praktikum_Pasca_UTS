@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Picker Buah</title>
+
+    <link rel="stylesheet" href="img.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Pilih Gambar Buah</h2>
+
+        <select id="imageSelect" onchange="showImage()">
+            <option value="">-- Pilih Buah --</option>
+            <option value="anggur.jpg">Anggur</option>
+            <option value="jambu.jpg">Jambu</option>
+            <option value="alpukat.jpg">Alpukat</option>
+            <option value="mangga.jpg">Mangga</option>
+            <option value="durian.jpg">Durian</option>
+        </select>
+
+        <div class="image-box">
+            <img id="preview" src="" alt="">
+        </div>
+    </div>
+
+    <script src="img.js"></script>
+</body>
+</html>
